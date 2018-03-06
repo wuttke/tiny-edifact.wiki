@@ -1,9 +1,9 @@
 EDIFACT structure classes:
 
 * class Interchange
-** Boolean hasFunctionalGroups
-** List<FunctionalGroup> groups
-** List<Message> messages
++ Boolean hasFunctionalGroups
++ List<FunctionalGroup> groups
++ List<Message> messages
 * class Message:
 ** List<DataSegment> segments
 * class DataSegment
