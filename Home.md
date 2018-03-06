@@ -17,8 +17,6 @@ EDIFACT structure classes:
     * List<String> values
 
 Structure serialization / deserialization
-* EdifactSerializer
-* EdifactDeserializer
 * EdifactSeparators
     * component data element separator (default :)
     * data element separator (default +)
@@ -26,7 +24,12 @@ Structure serialization / deserialization
     * release character (default ?)
     * reserved, must be a space
     * segment terminator (default ')
-
+* EdifactSerializer
+* EdifactDeserializer
+    * Need to implement special handling for the 'service string advice'
+    * In order to properly deserialize a segment, we need to know if a given element is 'simple' or 'composite'. This cannot be seen from the input for composites consisting of a single value.
+    * A naive approach could generate 'simple' elements in all instances where there is no component data element separator (:)
+* EdifactTokenizer, EdifactToken (type, value), EdifactTokenType (Content, ComponentDataElementSeparator, DataElementSeparator, SegmentTerminator)
 
 Common Data segment classes
 * ServiceStringAdviceSegment
@@ -55,3 +58,7 @@ Message structure definition (schema), to be refined
 >     | | |_  Message Trailer           UNT   Mandatory
 >     | |___  Functional Group Trailer  UNE   Conditional
 >     |_____  Interchange Trailer       UNZ   Mandatory
+
+
+
+This library seems great: https://github.com/metroplex-systems/edifact
