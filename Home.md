@@ -19,6 +19,14 @@ EDIFACT structure classes:
 Structure serialization / deserialization
 * EdifactSerializer
 * EdifactDeserializer
+* EdifactSeparators
+    * component data element separator (default :)
+    * data element separator (default +)
+    * decimal mark (default .)
+    * release character (default ?)
+    * reserved, must be a space
+    * segment terminator (default ')
+
 
 Common Data segment classes
 * ServiceStringAdviceSegment
