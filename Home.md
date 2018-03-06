@@ -1,23 +1,41 @@
 EDIFACT structure classes:
 
 * class Interchange
-+ Boolean hasFunctionalGroups
-+ List<FunctionalGroup> groups
-+ List<Message> messages
+    + Boolean hasFunctionalGroups
+    + List<FunctionalGroup> groups
+    + List<Message> messages
 * class Message:
-** List<DataSegment> segments
+    * List<DataSegment> segments
 * class DataSegment
-** String code
-** String value
-** List<SegmentElement> elements
+    * String code
+    * String value
+    * List<SegmentElement> elements
 * abstract class SegmentElement
 * class SimpleSegmentElement : SegmentElement
-** String value
+    * String value
 * class CompositeSegmentElement : SegmentElement
-** List<String> values
+    * List<String> values
 
 Structure serialization / deserialization
 * EdifactSerializer
 * EdifactDeserializer
 
-Message structure definition
+Common Data segment classes
+* ServiceStringAdviceSegment
+* InterchangeHeaderSegment
+* FunctionalGroupHeader
+* MessageHeader
+* MessageTrailer
+* FunctionalGroupTrailer
+* InterchangeTrailer
+
+Message structure definition (schema)
+
+>             Service String Advice     UNA   Conditional
+>      _____  Interchange Header        UNB   Mandatory
+>     |  ___  Functional Group Header   UNG   Conditional
+>     | |  _  Message Header            UNH   Mandatory
+>     | | |   User Data Segments              As required
+>     | | |_  Message Trailer           UNT   Mandatory
+>     | |___  Functional Group Trailer  UNE   Conditional
+>     |_____  Interchange Trailer       UNZ   Mandatory
