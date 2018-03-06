@@ -29,7 +29,15 @@ Common Data segment classes
 * FunctionalGroupTrailer
 * InterchangeTrailer
 
-Message structure definition (schema)
+Message structure definition (schema), to be refined
+* Sequences and Loops
+* SegmentDefinition
+    * Code, Label, Cardinality
+    * Fields: Label, Cardinality, Truncate
+    * Sub segments / loops?
+* MessageDefinition
+
+
 
 >             Service String Advice     UNA   Conditional
 >      _____  Interchange Header        UNB   Mandatory
